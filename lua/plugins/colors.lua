@@ -1,6 +1,5 @@
 function ColorMyPencils(color)
 	color = "vscode" or "habamax"
->>>>>>> 3393690 (resolved)
 	vim.cmd.colorscheme(color)
 
 	TransparentBackground()
