@@ -1,5 +1,5 @@
 function ColorMyPencils(color)
-	color = "habamax" or "habamax"
+	color = "tokyonight" or "habamax"
 	vim.cmd.colorscheme(color)
 
 	TransparentBackground()
