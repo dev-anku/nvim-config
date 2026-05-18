@@ -1,5 +1,6 @@
 function ColorMyPencils(color)
-	color = "tokyonight" or "habamax"
+	color = "vscode" or "habamax"
+>>>>>>> 3393690 (resolved)
 	vim.cmd.colorscheme(color)
 
 	TransparentBackground()
@@ -37,4 +38,23 @@ return {
 		opts = {},
 	},
 	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+	{
+		"scottmckendry/cyberdream.nvim",
+		lazy = false,
+		priority = 1000,
+	},
+	{ "ellisonleao/gruvbox.nvim", priority = 1000, config = true, opts = ... },
+	{
+		"mofiqul/vscode.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("vscode").setup({
+				style = "dark", -- Options: 'dark' or 'light'
+        transparent = true,
+				italic_comments = true,
+			})
+			vim.cmd.colorscheme("vscode")
+		end,
+	},
 }
