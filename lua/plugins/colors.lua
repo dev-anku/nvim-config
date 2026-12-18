@@ -1,8 +1,8 @@
 function ColorMyPencils(color)
-	color = "vscode" or "habamax"
+	color = "rose-pine" or "habamax"
 	vim.cmd.colorscheme(color)
 
-	TransparentBackground()
+	-- TransparentBackground()
 end
 
 function TransparentBackground()
@@ -50,7 +50,7 @@ return {
 		config = function()
 			require("vscode").setup({
 				style = "dark", -- Options: 'dark' or 'light'
-        transparent = true,
+				transparent = true,
 				italic_comments = true,
 			})
 			vim.cmd.colorscheme("vscode")
