@@ -109,6 +109,9 @@ return {
 					--  the definition of its *type*, not where it was *defined*.
 					map("grt", require("telescope.builtin").lsp_type_definitions, "[G]oto [T]ype Definition")
 
+					-- Show diagnostic details
+					map("sdg", vim.diagnostic.open_float, "Show Diagnostic")
+
 					-- This function resolves a difference between neovim nightly (version 0.11) and stable (version 0.10)
 					---@param client vim.lsp.Client
 					---@param method vim.lsp.protocol.Method
@@ -322,12 +325,19 @@ return {
 				lua = { "stylua" },
 				sql = { "sqruff" },
 				javascript = { "prettier", stop_after_first = true },
+				cpp = { "clang_format" },
+				c = { "clang_format" },
 			},
 			formatters = {
 				prettier = {
 					prepend_args = {
 						"--tab-width",
 						"4",
+					},
+				},
+				clang_format = {
+					prepend_args = {
+						"--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4}",
 					},
 				},
 			},
@@ -429,7 +439,7 @@ return {
 			fuzzy = { implementation = "lua" },
 
 			-- Shows a signature help window while you type arguments for a function
-			signature = { enabled = false },
+			signature = { enabled = true },
 		},
 	},
 }
